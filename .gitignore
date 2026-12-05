@@ -1,0 +1,10 @@
+node_modules/
+.env
+
+# relatorios dos testes
+test-results/
+playwright-report/
+reports/
+
+# material do professor (fica so local)
+entrega-2/
