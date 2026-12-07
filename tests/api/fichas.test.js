@@ -27,7 +27,7 @@ describe('RN05 - cpf', () => {
     expect(r.status).toBe(201);
   });
 
-  test('cpf repetido e recusado', async () => {
+  test('cpf repetido e recusado (DEF-007)', async () => {
     const cpf = gerarCpf();
     const a = await post('joana', '/api/pacientes', fichaNova({ cpf }));
     expect(a.status).toBe(201);
@@ -35,7 +35,7 @@ describe('RN05 - cpf', () => {
     expect(b.status).toBe(409);
   });
 
-  test.each(['529.982.247-24', '111.111.111-11'])('cpf invalido %s e recusado', async (cpf) => {
+  test.each(['529.982.247-24', '111.111.111-11'])('cpf invalido %s e recusado (DEF-008)', async (cpf) => {
     const r = await post('joana', '/api/pacientes', fichaNova({ cpf }));
     expect(r.status).toBe(400);
   });
@@ -54,7 +54,7 @@ describe('RN05 - data de nascimento', () => {
     expect(r.status).toBe(201);
   });
 
-  test.each([hojeIso(1), '2030-01-01'])('nascimento no futuro (%s) e recusado', async (data) => {
+  test.each([hojeIso(1), '2030-01-01'])('nascimento no futuro (%s) e recusado (DEF-009)', async (data) => {
     const r = await post('joana', '/api/pacientes', fichaNova({ dataNascimento: data }));
     expect(r.status).toBe(400);
   });
@@ -68,7 +68,7 @@ describe('RN05 - telefone e convenio', () => {
     expect(r.body.convenio).toBe('Particular');
   });
 
-  test('telefone sem mascara e recusado', async () => {
+  test('telefone sem mascara e recusado (DEF-010)', async () => {
     const r = await post('joana', '/api/pacientes', fichaNova({ telefone: '83999991111' }));
     expect(r.status).toBe(400);
   });
@@ -84,7 +84,7 @@ describe('RF03 - busca de fichas', () => {
     expect(nomes(r)).toContain('Roberto Farias');
   });
 
-  test.each(['123.456.700-88', '12345670088'])('busca pelo cpf %s acha a Ana', async (cpf) => {
+  test.each(['123.456.700-88', '12345670088'])('busca pelo cpf %s acha a Ana (DEF-011)', async (cpf) => {
     const r = await get('joana', '/api/pacientes?busca=' + encodeURIComponent(cpf));
     expect(r.status).toBe(200);
     expect(nomes(r)).toContain('Ana Beatriz Souza');
