@@ -31,6 +31,16 @@ describe('RF01 - login', () => {
   });
 });
 
+describe('RN04 - conta desativada', () => {
+  // CT-003: pedro.santos ja vem desativado no seed (DEF-001)
+  test('conta desativada nao consegue entrar', async () => {
+    const [email, senha] = contas.pedro;
+    const r = await login(email, senha);
+    expect(r.status).not.toBe(200);
+    expect(r.body.token).toBeUndefined();
+  });
+});
+
 describe('RNF01 / RNF02 - token', () => {
   // CT-005
   test('rota protegida sem token da 401', async () => {
