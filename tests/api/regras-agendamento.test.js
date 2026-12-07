@@ -74,7 +74,7 @@ async function consultaRealizada(pacienteId, medico) {
     diagnostico: 'cefaleia',
     conduta: 'repouso',
     prescricao: [],
-    diasAtestado: 0,
+    atestadoDias: 0,
   });
   expect(pront.status).toBe(200);
   const fim = await medico.api.patch(`/api/consultas/${id}/finalizar`);

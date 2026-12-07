@@ -57,7 +57,7 @@ const PRONTUARIO = {
   diagnostico: 'cefaleia',
   conduta: 'repouso e hidratacao',
   prescricao: [{ medicamento: 'Dipirona 500 mg', posologia: '1 comprimido de 6 em 6 horas' }],
-  diasAtestado: 2,
+  atestadoDias: 2,
 };
 
 async function statusDe(id) {
