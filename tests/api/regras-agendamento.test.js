@@ -105,7 +105,7 @@ describe('RF06 - paciente agenda pelo portal', () => {
 
 describe('RN08 - 2 horas de antecedencia no portal', () => {
   // CT-026 (valor limite)
-  test('portal com 1h59 de antecedencia e recusado', async () => {
+  test('portal com 1h59 de antecedencia e recusado (DEF-012)', async () => {
     const med = await medicoNovo();
     const pac = await fichaComConta();
     const r = await pac.api.post('/api/consultas', { medicoId: med.id, inicio: daqui(119 * MIN), tipo: 'PRIMEIRA', motivo: 'teste' });
@@ -155,7 +155,7 @@ describe('RN09 - no maximo 3 consultas futuras', () => {
     expect(r.status).toBe(422);
   });
 
-  test('consulta confirmada tambem conta no limite', async () => {
+  test('consulta confirmada tambem conta no limite (DEF-013)', async () => {
     const med = await medicoNovo();
     const pac = await fichaSemConta();
     const ids = await tresConsultas(pac, med);
@@ -201,7 +201,7 @@ describe('RN10 - retorno gratuito', () => {
     expect(r.body.valor).toBe(0);
   });
 
-  test('consulta so agendada nao libera retorno', async () => {
+  test('consulta so agendada nao libera retorno (DEF-014)', async () => {
     const med = await medicoNovo();
     const pac = await fichaSemConta();
     const primeira = await agendar(pac, med.id, daqui(5 * DIA));
