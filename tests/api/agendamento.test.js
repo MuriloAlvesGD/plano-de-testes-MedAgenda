@@ -55,6 +55,14 @@ describe('RF04 / RF05 - horarios livres e encaixe', () => {
     expect(nomes).toEqual(expect.arrayContaining(['Dra. Helena Costa', 'Dr. Ricardo Alves']));
   });
 
+  test('medico desativado sai da lista', async () => {
+    const med = await medicoNovo();
+    const d = await patch('admin', `/api/usuarios/${med}/ativo`, { ativo: false });
+    expect(d.status).toBe(200);
+    const r = await get('joana', '/api/medicos');
+    expect(r.body.map((m) => m._id)).not.toContain(med);
+  });
+
   test('horarios de 30 em 30 min dentro dos blocos da agenda', async () => {
     const med = await medicoNovo();
     const data = proximoDia(SEG);

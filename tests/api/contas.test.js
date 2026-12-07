@@ -87,6 +87,8 @@ describe('RN02 - e-mail unico', () => {
 });
 
 describe('RN03 - regra de senha', () => {
+  const SENHA_FRACA = 'senha: mínimo de 8 caracteres, com maiúscula, minúscula e número';
+
   // CT-010 (valor limite)
   test.each([
     ['Abcdef1', 7, 400],
@@ -95,6 +97,7 @@ describe('RN03 - regra de senha', () => {
   ])('senha %s (%i caracteres) -> %i', async (senha, _tam, status) => {
     const r = await post('admin', '/api/usuarios', contaNova('SECRETARIA', { senha }));
     expect(r.status).toBe(status);
+    if (status === 400) expect(r.body.detalhes).toContain(SENHA_FRACA);
   });
 
   // CT-011
@@ -105,12 +108,14 @@ describe('RN03 - regra de senha', () => {
   ])('senha %s (%s) e recusada', async (senha) => {
     const r = await post('admin', '/api/usuarios', contaNova('SECRETARIA', { senha }));
     expect(r.status).toBe(400);
+    expect(r.body.detalhes).toContain(SENHA_FRACA);
   });
 
   test('redefinicao pelo admin com senha fraca e recusada', async () => {
     const u = await secretariaNova();
     const r = await post('admin', `/api/usuarios/${u.id}/senha`, { senha: 'abc' });
     expect(r.status).toBe(400);
+    expect(r.body.erro).toMatch(/mínimo de 8 caracteres, com maiúscula, minúscula e número/);
   });
 
   // CT-012
