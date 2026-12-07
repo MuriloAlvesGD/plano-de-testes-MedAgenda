@@ -91,7 +91,7 @@ describe('RN07 - horario precisa estar na agenda', () => {
   });
 
   // CT-021
-  test('data e hora no passado sao recusadas', async () => {
+  test('data e hora no passado sao recusadas (DEF-002)', async () => {
     const med = await medicoNovo();
     const r = await agendar(await pacienteNovo(), med, horario(diaUtilAnterior(), '09:00'));
     expect(r.status).toBe(422);
@@ -104,7 +104,7 @@ describe('RN07 - horario precisa estar na agenda', () => {
     expect(r.status).toBe(201);
   });
 
-  test('consulta que passa do fim do bloco e recusada', async () => {
+  test('consulta que passa do fim do bloco e recusada (DEF-003)', async () => {
     const med = await medicoNovo();
     const r = await agendar(await pacienteNovo(), med, horario(proximoDia(SEG), '11:45'));
     expect(r.status).toBe(422);
@@ -131,7 +131,7 @@ describe('RN07 - sobreposicao de consultas', () => {
     expect(b.body.erro).toBe('Horário já ocupado');
   });
 
-  test('sobreposicao parcial tambem da 409', async () => {
+  test('sobreposicao parcial tambem da 409 (DEF-004)', async () => {
     const med = await medicoNovo();
     const data = proximoDia(TER);
     const a = await agendar(await pacienteNovo(), med, horario(data, '09:00'));
