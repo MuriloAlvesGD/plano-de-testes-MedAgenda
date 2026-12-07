@@ -1,0 +1,46 @@
+name: testes
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir o MedAgenda
+        run: docker compose up --build -d
+
+      - name: Aguardar a API
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/api/saude && exit 0
+            sleep 2
+          done
+          docker compose logs api
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: npm ci --prefix tests/api
+
+      - name: Testes de API
+        run: npm run test:ci --prefix tests/api
+
+      - name: Guardar relatorio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-api
+          path: tests/api/reports/
+
+      - name: Logs da API
+        if: failure()
+        run: docker compose logs api
