@@ -98,7 +98,7 @@ describe('RN11 - transicoes invalidas', () => {
     expect(await statusDe(id)).toBe('AGENDADA');
   });
 
-  test('medico nao inicia em dia diferente do dia da consulta', async () => {
+  test('medico nao inicia em dia diferente do dia da consulta (DEF-015)', async () => {
     const med = await medicoNovo();
     const id = await consultaNova(med, 2 * DIA);
     await patch('joana', `/api/consultas/${id}/confirmar`);
@@ -165,7 +165,7 @@ describe('RN11 - estados finais nao mudam', () => {
     expect(r.status).toBe(422);
   });
 
-  test('realizada nao pode ser cancelada', async () => {
+  test('realizada nao pode ser cancelada (DEF-016)', async () => {
     const { id } = await realizada();
     const r = await patch('joana', `/api/consultas/${id}/cancelar`, { motivo: 'teste' });
     expect(r.status).toBe(422);
@@ -180,7 +180,7 @@ describe('RN11 - estados finais nao mudam', () => {
     expect(r.status).toBe(422);
   });
 
-  test('cancelada nao pode ser cancelada de novo', async () => {
+  test('cancelada nao pode ser cancelada de novo (DEF-016)', async () => {
     const med = await medicoNovo();
     const id = await consultaNova(med, 4 * DIA);
     await patch('joana', `/api/consultas/${id}/cancelar`, { motivo: 'teste' });
@@ -189,7 +189,7 @@ describe('RN11 - estados finais nao mudam', () => {
   });
 
   // falta so pode ser registrada depois do horario, entao usa uma do seed
-  test('consulta com falta nao pode ser cancelada', async () => {
+  test('consulta com falta nao pode ser cancelada (DEF-016)', async () => {
     const todas = await get('joana', '/api/consultas');
     const faltou = todas.body.find((c) => c.status === 'FALTOU');
     const r = await patch('joana', `/api/consultas/${faltou._id}/cancelar`, { motivo: 'teste' });
@@ -217,7 +217,7 @@ describe('RN12 - paciente cancela ate 24h antes', () => {
     expect(r.body.status).toBe('CANCELADA');
   });
 
-  test('com 23h59 o paciente nao cancela mais', async () => {
+  test('com 23h59 o paciente nao cancela mais (DEF-017)', async () => {
     const med = await medicoNovo();
     const pac = await pacienteComConta();
     const id = await consultaNova(med, 24 * HORA - MIN, pac.id);
@@ -237,7 +237,7 @@ describe('RN12 - paciente cancela ate 24h antes', () => {
 
 describe('RF07 - cancelamento exige motivo', () => {
   // CT-035
-  test('recepcao cancela sem motivo e recusado', async () => {
+  test('recepcao cancela sem motivo e recusado (DEF-018)', async () => {
     const med = await medicoNovo();
     const id = await consultaNova(med, 4 * DIA);
     const r = await patch('joana', `/api/consultas/${id}/cancelar`, {});
@@ -245,7 +245,7 @@ describe('RF07 - cancelamento exige motivo', () => {
     expect(await statusDe(id)).toBe('AGENDADA');
   });
 
-  test('paciente cancela sem motivo e recusado', async () => {
+  test('paciente cancela sem motivo e recusado (DEF-018)', async () => {
     const med = await medicoNovo();
     const ficha = await post('joana', '/api/pacientes', fichaNova());
     const dados = contaNova('PACIENTE', { pacienteId: ficha.body._id });
