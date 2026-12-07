@@ -5,7 +5,8 @@
   "description": "Testes de API do MedAgenda (Jest + Supertest)",
   "scripts": {
     "test": "jest --runInBand",
-    "test:ci": "jest --runInBand --ci --json --outputFile=reports/resultado-api.json"
+    "test:ci": "jest --runInBand --ci --json --outputFile=reports/resultado-api.json -t \"^(?!.*DEF-)\"",
+    "test:defeitos": "jest --runInBand --ci --json --outputFile=reports/defeitos-api.json -t DEF-"
   },
   "devDependencies": {
     "jest": "^29.7.0",

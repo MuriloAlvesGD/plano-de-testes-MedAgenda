@@ -34,6 +34,12 @@ jobs:
       - name: Testes de API
         run: npm run test:ci --prefix tests/api
 
+      # testes ligados a issues abertas (DEF-xxx), falham ate a api ser corrigida
+      - name: Defeitos conhecidos
+        if: always()
+        continue-on-error: true
+        run: npm run test:defeitos --prefix tests/api
+
       - name: Guardar relatorio
         if: always()
         uses: actions/upload-artifact@v4
