@@ -104,7 +104,7 @@ describe('RN13 - dias de atestado', () => {
     expect(r.body.erro).toBe('atestadoDias: de 0 a 15');
   });
 
-  test('-1 dia e recusado', async () => {
+  test('-1 dia e recusado (DEF-019)', async () => {
     const med = await medicoNovo();
     const id = await emAtendimento(med);
     const r = await med.api.put(`/api/consultas/${id}/prontuario`, { ...PRONTUARIO, atestadoDias: -1 });
@@ -114,7 +114,7 @@ describe('RN13 - dias de atestado', () => {
 
 describe('RN13 - quem registra o prontuario', () => {
   // CT-037
-  test('outro medico nao registra prontuario na consulta', async () => {
+  test('outro medico nao registra prontuario na consulta (DEF-020)', async () => {
     const med = await medicoNovo();
     const outro = await medicoNovo();
     const id = await emAtendimento(med);
@@ -216,12 +216,12 @@ describe('RN14 / RN19 - conteudo dos pdfs', () => {
     expect(atestado).toContain(med.crm);
   });
 
-  test('data da consulta no formato dd/mm/aaaa hh:mm', () => {
+  test('data da consulta no formato dd/mm/aaaa hh:mm (DEF-021)', () => {
     const linha = receita.split('\n').find((l) => l.startsWith('Data da consulta'));
     expect(linha).toMatch(/^Data da consulta: \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/);
   });
 
-  test('texto do atestado termina sem pontuacao sobrando', () => {
+  test('texto do atestado termina sem pontuacao sobrando (DEF-022)', () => {
     expect(atestado).not.toMatch(/,\./);
   });
 });
