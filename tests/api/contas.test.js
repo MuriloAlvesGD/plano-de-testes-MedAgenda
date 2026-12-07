@@ -12,7 +12,7 @@ async function secretariaNova(senha = 'Teste1234') {
 
 describe('RN04 / RF02 - ativar e desativar conta', () => {
   // CT-004
-  test('conta desativada pelo admin nao consegue logar', async () => {
+  test('conta desativada pelo admin nao consegue logar (DEF-001)', async () => {
     const u = await secretariaNova();
     const d = await patch('admin', `/api/usuarios/${u.id}/ativo`, { ativo: false });
     expect(d.status).toBe(200);
@@ -21,7 +21,7 @@ describe('RN04 / RF02 - ativar e desativar conta', () => {
     expect(r.body.token).toBeUndefined();
   });
 
-  test('token antigo de conta desativada perde o acesso', async () => {
+  test('token antigo de conta desativada perde o acesso (DEF-005)', async () => {
     const u = await secretariaNova();
     await patch('admin', `/api/usuarios/${u.id}/ativo`, { ativo: false });
     const r = await api().get('/api/consultas').set('Authorization', 'Bearer ' + u.token);
@@ -146,7 +146,7 @@ describe('RN03 - regra de senha', () => {
     expect(r.body.erro).toBe('Senha atual incorreta');
   });
 
-  test('troca da propria senha para uma senha fraca e recusada', async () => {
+  test('troca da propria senha para uma senha fraca e recusada (DEF-006)', async () => {
     const u = await secretariaNova();
     const r = await api()
       .put('/api/perfil/senha')
