@@ -1,5 +1,5 @@
 const { get, post } = require('./helpers/api');
-const { fichaNova, contaNova } = require('./helpers/dados');
+const { fichaNova, contaNova, gerarCpf } = require('./helpers/dados');
 
 function hojeIso(somaDias = 0) {
   const d = new Date(Date.now() - 3 * 3600 * 1000 + somaDias * 86400 * 1000);
@@ -26,6 +26,19 @@ describe('RN05 - cpf', () => {
     const r = await post('joana', '/api/pacientes', fichaNova());
     expect(r.status).toBe(201);
   });
+
+  test('cpf repetido e recusado', async () => {
+    const cpf = gerarCpf();
+    const a = await post('joana', '/api/pacientes', fichaNova({ cpf }));
+    expect(a.status).toBe(201);
+    const b = await post('joana', '/api/pacientes', fichaNova({ cpf }));
+    expect(b.status).toBe(409);
+  });
+
+  test.each(['529.982.247-24', '111.111.111-11'])('cpf invalido %s e recusado', async (cpf) => {
+    const r = await post('joana', '/api/pacientes', fichaNova({ cpf }));
+    expect(r.status).toBe(400);
+  });
 });
 
 describe('RN05 - data de nascimento', () => {
@@ -40,6 +53,11 @@ describe('RN05 - data de nascimento', () => {
     const r = await post('joana', '/api/pacientes', fichaNova({ dataNascimento: hojeIso() }));
     expect(r.status).toBe(201);
   });
+
+  test.each([hojeIso(1), '2030-01-01'])('nascimento no futuro (%s) e recusado', async (data) => {
+    const r = await post('joana', '/api/pacientes', fichaNova({ dataNascimento: data }));
+    expect(r.status).toBe(400);
+  });
 });
 
 describe('RN05 - telefone e convenio', () => {
@@ -48,6 +66,11 @@ describe('RN05 - telefone e convenio', () => {
     const r = await post('joana', '/api/pacientes', fichaNova({ telefone: '(83) 99999-1111' }));
     expect(r.status).toBe(201);
     expect(r.body.convenio).toBe('Particular');
+  });
+
+  test('telefone sem mascara e recusado', async () => {
+    const r = await post('joana', '/api/pacientes', fichaNova({ telefone: '83999991111' }));
+    expect(r.status).toBe(400);
   });
 });
 
@@ -59,6 +82,12 @@ describe('RF03 - busca de fichas', () => {
     const r = await get('joana', '/api/pacientes?busca=roberto');
     expect(r.status).toBe(200);
     expect(nomes(r)).toContain('Roberto Farias');
+  });
+
+  test.each(['123.456.700-88', '12345670088'])('busca pelo cpf %s acha a Ana', async (cpf) => {
+    const r = await get('joana', '/api/pacientes?busca=' + encodeURIComponent(cpf));
+    expect(r.status).toBe(200);
+    expect(nomes(r)).toContain('Ana Beatriz Souza');
   });
 });
 
