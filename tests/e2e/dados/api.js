@@ -86,6 +86,17 @@ async function criarPacienteComConta() {
   return { ficha, email, senha: 'Teste1234' };
 }
 
+// consulta de hoje, daqui a alguns minutos, ja confirmada pela recepcao
+async function consultaConfirmadaHoje(medicoId, pacienteId, minutos = 10) {
+  const t = new Date(Date.now() + minutos * 60 * 1000 - 3 * 3600 * 1000);
+  t.setUTCSeconds(0, 0);
+  const inicio = t.toISOString().slice(0, 16) + ':00-03:00';
+  const joana = await tokenDe('joana');
+  const c = await chamar('POST', '/api/consultas', joana, { pacienteId, medicoId, inicio, tipo: 'PRIMEIRA', motivo: 'consulta pelo e2e' });
+  await chamar('PATCH', `/api/consultas/${c._id}/confirmar`, joana, {});
+  return c;
+}
+
 async function consulta(id) {
   return chamar('GET', '/api/consultas/' + id, await tokenDe('admin'));
 }
@@ -95,4 +106,4 @@ function diaDaqui(n) {
   return new Date(Date.now() - 3 * 3600 * 1000 + n * 86400 * 1000).toISOString().slice(0, 10);
 }
 
-module.exports = { API, SEED, criarMedico, criarFicha, criarPacienteComConta, consulta, diaDaqui };
+module.exports = { API, SEED, sufixo, criarMedico, criarFicha, criarPacienteComConta, consultaConfirmadaHoje, consulta, diaDaqui };
