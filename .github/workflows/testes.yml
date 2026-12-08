@@ -167,3 +167,40 @@ jobs:
         with:
           name: relatorio-carga
           path: tests/carga/reports/
+
+  a11y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir o MedAgenda
+        run: docker compose up --build -d
+
+      - name: Aguardar o site e rodar o seed
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/api/saude && curl -sf http://localhost:8080 > /dev/null && break
+            sleep 2
+          done
+          docker compose exec -T api npm run seed
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: |
+          npm ci --prefix tests/a11y
+          npx --prefix tests/a11y playwright install --with-deps chromium
+
+      # axe-core com WCAG 2.1 A e AA nas telas do RNF04
+      - name: Acessibilidade
+        working-directory: tests/a11y
+        run: npm run test:ci
+
+      - name: Guardar relatorio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-a11y
+          path: tests/a11y/reports/

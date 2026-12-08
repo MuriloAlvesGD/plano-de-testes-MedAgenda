@@ -1,0 +1,13 @@
+{
+  "name": "testes-a11y-medagenda",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ci": "playwright test --grep-invert DEF-",
+    "test:defeitos": "playwright test --grep DEF-"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  }
+}
