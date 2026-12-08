@@ -65,7 +65,7 @@ describe('RN15 - quem recebe cada notificacao', () => {
     expect(await titulos(med)).toEqual(['Consulta cancelada', 'Nova consulta na agenda']);
   });
 
-  test('notificacao traz a data da consulta no formato dd/mm/aaaa hh:mm', async () => {
+  test('notificacao traz a data da consulta no formato dd/mm/aaaa hh:mm (DEF-021)', async () => {
     const med = await medicoNovo();
     const pac = await pacienteComConta();
     await agendar(pac, med, 3 * DIA);
@@ -109,7 +109,7 @@ describe('RN15 - marcar como lida', () => {
     expect(lista.filter((n) => !n.lida)).toEqual([]);
   });
 
-  test('marcar todas com muitas notificacoes (ana do seed)', async () => {
+  test('marcar todas com muitas notificacoes (ana do seed) (DEF-029)', async () => {
     const ana = comToken((await login('ana.souza@email.dev', 'Paciente@2026')).body.token);
     await ana.patch('/api/notificacoes/lidas');
     expect((await ana.get('/api/notificacoes/contagem')).body.naoLidas).toBe(0);

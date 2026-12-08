@@ -33,7 +33,7 @@ const contar = (lista, status) => lista.filter((c) => c.status === status).lengt
 
 describe('RN16 - relatorio de consultas', () => {
   // CT-048
-  test('total do mes passado bate com a contagem, com o ultimo dia', async () => {
+  test('total do mes passado bate com a contagem, com o ultimo dia (DEF-025)', async () => {
     const p = mesPassado();
     const lista = await consultasDoPeriodo(p);
     const r = await get('admin', '/api/relatorios/consultas?' + periodo(p));
@@ -41,7 +41,7 @@ describe('RN16 - relatorio de consultas', () => {
     expect(r.body.total).toBe(lista.length);
   });
 
-  test('relatorio de um dia so traz as consultas desse dia', async () => {
+  test('relatorio de um dia so traz as consultas desse dia (DEF-025)', async () => {
     const p = mesPassado();
     const lista = await consultasDoPeriodo(p);
     // primeiro dia do mes passado que teve consulta
@@ -66,7 +66,7 @@ describe('RN16 - relatorio de consultas', () => {
     expect(r.body.taxaCancelamento).toBeCloseTo(CANCELADA / r.body.total, 4);
   });
 
-  test('taxa de faltas = faltas / (realizadas + faltas)', async () => {
+  test('taxa de faltas = faltas / (realizadas + faltas) (DEF-026)', async () => {
     const r = await get('admin', '/api/relatorios/consultas?' + periodo(mesPassado()));
     const { REALIZADA, FALTOU } = r.body.porStatus;
     expect(r.body.taxaFaltas).toBeCloseTo(FALTOU / (REALIZADA + FALTOU), 4);
@@ -87,7 +87,7 @@ describe('RN17 - periodo do financeiro', () => {
     expect(r.status).toBe(200);
   });
 
-  test('366 dias e recusado', async () => {
+  test('366 dias e recusado (DEF-027)', async () => {
     const r = await get('admin', `/api/relatorios/financeiro?inicio=${diaBR(hoje - 366 * DIA)}&fim=${diaBR(hoje)}`);
     expect(r.status).toBe(400);
     expect(r.body.erro).toBe('Período máximo de 1 ano');
@@ -162,11 +162,11 @@ describe('RN17 - numeros do financeiro', () => {
     realizadas = (await consultasDoPeriodo(p)).filter((c) => c.status === 'REALIZADA');
   });
 
-  test('atendimentos = quantidade de realizadas', () => {
+  test('atendimentos = quantidade de realizadas (DEF-025, DEF-028)', () => {
     expect(fin.atendimentos).toBe(realizadas.length);
   });
 
-  test('receita = soma das realizadas', () => {
+  test('receita = soma das realizadas (DEF-025, DEF-028)', () => {
     const soma = realizadas.reduce((t, c) => t + c.valor, 0);
     expect(fin.receita).toBe(soma);
   });
@@ -193,7 +193,7 @@ describe('RN17 - o que entra no financeiro', () => {
     expect(linha.receita).toBe(200);
   });
 
-  test('consulta cancelada nao entra', async () => {
+  test('consulta cancelada nao entra (DEF-028)', async () => {
     const med = await medicoNovo();
     const id = await agendar(med, DIA);
     await patch('joana', `/api/consultas/${id}/cancelar`, { motivo: 'teste' });
@@ -202,7 +202,7 @@ describe('RN17 - o que entra no financeiro', () => {
     expect(linha.receita).toBe(0);
   });
 
-  test('periodo de um dia so inclui o proprio dia', async () => {
+  test('periodo de um dia so inclui o proprio dia (DEF-025)', async () => {
     const med = await medicoNovo();
     await realizadaHoje(med);
     const hoje = diaBR(Date.now());
