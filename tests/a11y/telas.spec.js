@@ -61,7 +61,7 @@ test.describe('paciente sem notificacoes', () => {
     return r.json();
   };
 
-  test('sino tem nome acessivel sem notificacao nova', async ({ page }) => {
+  test('sino tem nome acessivel sem notificacao nova (DEF-035)', async ({ page }) => {
     const id = Date.now().toString(36);
     const joana = (await chamar('/api/auth/login', null, { email: 'joana.lima@medagenda.dev', senha: 'Secretaria@2026' })).token;
     const admin = (await chamar('/api/auth/login', null, { email: 'admin@medagenda.dev', senha: 'Admin@2026' })).token;
