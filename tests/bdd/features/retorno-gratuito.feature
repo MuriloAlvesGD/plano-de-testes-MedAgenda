@@ -21,6 +21,11 @@ Funcionalidade: Retorno gratuito em até 30 dias (RN10)
       | REALIZADA | A              | 30   | 201    | R$ 0,00 |
       | REALIZADA | A              | 31   | 422    | -       |
       | REALIZADA | B              | 10   | 422    | -       |
+
+    # consulta cancelada ainda libera o retorno gratis (issue #28)
+    @defeito @DEF-014
+    Exemplos: consulta anterior cancelada
+      | situacao  | medico_retorno | dias | status | valor   |
       | CANCELADA | A              | 10   | 422    | -       |
 
   Cenário: Retorno de paciente sem nenhuma consulta realizada
