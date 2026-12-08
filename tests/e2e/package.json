@@ -1,0 +1,12 @@
+{
+  "name": "testes-e2e-medagenda",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ci": "playwright test --grep-invert DEF-",
+    "test:defeitos": "playwright test --grep DEF-"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

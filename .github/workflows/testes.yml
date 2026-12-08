@@ -50,3 +50,49 @@ jobs:
       - name: Logs da API
         if: failure()
         run: docker compose logs api
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir o MedAgenda
+        run: docker compose up --build -d
+
+      - name: Aguardar a API e o site
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/api/saude && curl -sf http://localhost:8080 > /dev/null && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: |
+          npm ci --prefix tests/e2e
+          npx --prefix tests/e2e playwright install --with-deps chromium
+
+      - name: Fluxos E2E
+        working-directory: tests/e2e
+        run: npm run test:ci
+
+      # fluxos ligados a issues abertas (DEF-xxx)
+      - name: Defeitos conhecidos
+        if: always()
+        continue-on-error: true
+        working-directory: tests/e2e
+        run: npm run test:defeitos
+
+      - name: Guardar relatorio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-e2e
+          path: |
+            tests/e2e/reports/
+            tests/e2e/test-results/
