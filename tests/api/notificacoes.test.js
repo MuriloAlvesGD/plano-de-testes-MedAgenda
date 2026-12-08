@@ -123,3 +123,31 @@ describe('RN15 - marcar como lida', () => {
     expect(await naoLidas(pac)).toBe(3);
   });
 });
+
+describe('RN15 - lembrete de 24 horas', () => {
+  // CT-046 passo 5: o lembrete sai por uma rotina que roda de tempos em tempos
+  // (nas sondas chegou entre 2 e 4 min), entao espera ate 6 min uma vez so
+  const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+  const lembretes = async (quem) => (await quem.api.get('/api/notificacoes')).body.filter((n) => n.tipo === 'LEMBRETE');
+  let ativo;
+  let cancelou;
+
+  beforeAll(async () => {
+    const med = await medicoNovo();
+    ativo = await pacienteComConta();
+    cancelou = await pacienteComConta();
+    await agendar(ativo, med, 23 * HORA);
+    const id = await agendar(cancelou, med, 23 * HORA + 30 * MIN);
+    await patch('joana', `/api/consultas/${id}/cancelar`, { motivo: 'teste' });
+    const fim = Date.now() + 6 * MIN;
+    while ((await lembretes(ativo)).length === 0 && Date.now() < fim) await esperar(10000);
+  }, 7 * MIN);
+
+  test('consulta nas proximas 24h recebe um lembrete', async () => {
+    expect(await lembretes(ativo)).toHaveLength(1);
+  });
+
+  test('consulta cancelada nao recebe lembrete', async () => {
+    expect(await lembretes(cancelou)).toHaveLength(0);
+  });
+});
