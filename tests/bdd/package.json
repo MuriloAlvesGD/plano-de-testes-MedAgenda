@@ -1,0 +1,12 @@
+{
+  "name": "testes-bdd-medagenda",
+  "private": true,
+  "scripts": {
+    "test": "cucumber-js",
+    "test:ci": "cucumber-js --tags \"not @defeito\"",
+    "test:defeitos": "cucumber-js --tags @defeito"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0"
+  }
+}
