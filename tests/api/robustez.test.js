@@ -35,7 +35,7 @@ async function consultasDo(medicoId) {
 
 describe('RNF06 - envio repetido nao duplica consulta', () => {
   // CT-053
-  test('recepcao manda 5 POST iguais ao mesmo tempo', async () => {
+  test('recepcao manda 5 POST iguais ao mesmo tempo (DEF-033)', async () => {
     const medicoId = await medicoNovo();
     const pac = await post('joana', '/api/pacientes', fichaNova());
     const corpo = { pacienteId: pac.body._id, medicoId, inicio: daqui(3 * DIA), tipo: 'PRIMEIRA', motivo: 'teste' };
@@ -48,7 +48,7 @@ describe('RNF06 - envio repetido nao duplica consulta', () => {
     expect(await consultasDo(medicoId)).toHaveLength(1);
   });
 
-  test('paciente da duplo clique no portal', async () => {
+  test('paciente da duplo clique no portal (DEF-033)', async () => {
     const medicoId = await medicoNovo();
     const ficha = await post('joana', '/api/pacientes', fichaNova());
     const dados = contaNova('PACIENTE', { pacienteId: ficha.body._id });
