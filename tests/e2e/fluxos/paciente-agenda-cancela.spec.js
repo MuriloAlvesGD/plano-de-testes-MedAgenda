@@ -34,7 +34,7 @@ test.describe('Fluxo 1 - paciente agenda e cancela', () => {
     expect(c.motivoCancelamento).toBe('nao vou poder ir');
   });
 
-  test('consulta agendada aparece em Minhas consultas com o horario certo', async ({ page }) => {
+  test('consulta agendada aparece em Minhas consultas com o horario certo (DEF-034)', async ({ page }) => {
     const nova = new NovaConsultaPage(page);
     await nova.abrir();
     await nova.agendar({ medicoId: medico.id, data, hora: '10:00' });
