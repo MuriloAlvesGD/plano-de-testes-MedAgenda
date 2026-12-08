@@ -190,7 +190,7 @@ describe('Matriz 3.1 - quem ve o prontuario', () => {
     id = await realizada(c.med, c.pac.id);
   });
 
-  test('secretaria nao ve o prontuario no detalhe', async () => {
+  test('secretaria nao ve o prontuario no detalhe (DEF-023)', async () => {
     const r = await quem.joana.get(`/api/consultas/${id}`);
     expect(r.status).toBe(200);
     const texto = JSON.stringify(r.body);
@@ -354,7 +354,7 @@ describe('RF03 - fichas, contas e dados do medico por perfil', () => {
     expect(eu.crm).not.toBe('CRM/PB 99999');
   });
 
-  test('medico nao muda o proprio valor da consulta pelo perfil', async () => {
+  test('medico nao muda o proprio valor da consulta pelo perfil (DEF-024)', async () => {
     const { r, eu } = await mudarPeloPerfil({ valorConsulta: 1 });
     expect([200, 400, 403]).toContain(r.status);
     expect(eu.valorConsulta).toBe(200);
