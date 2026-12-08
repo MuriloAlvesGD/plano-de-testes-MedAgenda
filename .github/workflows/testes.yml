@@ -96,3 +96,45 @@ jobs:
           path: |
             tests/e2e/reports/
             tests/e2e/test-results/
+
+  bdd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Subir o MedAgenda
+        run: docker compose up --build -d
+
+      - name: Aguardar a API
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/api/saude && exit 0
+            sleep 2
+          done
+          docker compose logs api
+          exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: npm ci --prefix tests/bdd
+
+      - name: Cenarios BDD
+        working-directory: tests/bdd
+        run: npm run test:ci
+
+      # exemplos ligados a issues abertas (tag @defeito)
+      - name: Defeitos conhecidos
+        if: always()
+        continue-on-error: true
+        working-directory: tests/bdd
+        run: npm run test:defeitos
+
+      - name: Guardar relatorio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-bdd
+          path: tests/bdd/reports/
