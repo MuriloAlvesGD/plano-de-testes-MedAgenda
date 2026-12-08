@@ -32,8 +32,8 @@ describe('RF01 - login', () => {
 });
 
 describe('RN04 - conta desativada', () => {
-  // CT-003: pedro.santos ja vem desativado no seed (DEF-001)
-  test('conta desativada nao consegue entrar', async () => {
+  // CT-003: pedro.santos ja vem desativado no seed
+  test('conta desativada nao consegue entrar (DEF-001)', async () => {
     const [email, senha] = contas.pedro;
     const r = await login(email, senha);
     expect(r.status).not.toBe(200);
