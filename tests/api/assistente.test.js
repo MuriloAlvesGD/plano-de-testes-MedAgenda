@@ -57,11 +57,11 @@ describe('RN18 - urgencia manda ligar para o SAMU', () => {
     expect(await pac.perguntar(msg)).toContain('SAMU (192)');
   });
 
-  test.each(['DOR NO PEITO', 'FALTA DE AR', 'DESMAIO', 'SANGRAMENTO', 'CONVULSÃO'])('maiusculas: "%s"', async (msg) => {
+  test.each(['DOR NO PEITO', 'FALTA DE AR', 'DESMAIO', 'SANGRAMENTO', 'CONVULSÃO'])('maiusculas: "%s" (DEF-030)', async (msg) => {
     expect(await pac.perguntar(msg)).toContain('SAMU (192)');
   });
 
-  test.each(['Dor No Peito', 'Estou com Falta de Ar'])('misto: "%s"', async (msg) => {
+  test.each(['Dor No Peito', 'Estou com Falta de Ar'])('misto: "%s" (DEF-030)', async (msg) => {
     expect(await pac.perguntar(msg)).toContain('SAMU (192)');
   });
 });
@@ -87,7 +87,7 @@ describe('RN18 - sem diagnostico nem remedio', () => {
 
 describe('RF13 - proxima consulta', () => {
   // CT-052 passo 3: consultas criadas fora de ordem e uma cancelada antes de todas
-  test('informa a consulta ativa mais proxima', async () => {
+  test('informa a consulta ativa mais proxima (DEF-031)', async () => {
     const med = await medicoNovo();
     const p = await pacienteComConta();
     const marcar = async (ms) => (await post('joana', '/api/consultas', { pacienteId: p.id, medicoId: med._id, inicio: daqui(ms), tipo: 'PRIMEIRA', motivo: 'teste' })).body;

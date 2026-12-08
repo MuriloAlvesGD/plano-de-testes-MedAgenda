@@ -147,7 +147,7 @@ describe('RN15 - lembrete de 24 horas', () => {
     expect(await lembretes(ativo)).toHaveLength(1);
   });
 
-  test('consulta cancelada nao recebe lembrete', async () => {
+  test('consulta cancelada nao recebe lembrete (DEF-032)', async () => {
     expect(await lembretes(cancelou)).toHaveLength(0);
   });
 });
