@@ -1,0 +1,6 @@
+﻿Capturado em 09/12/2026 02:09:59 (minuto 23 do teste)
+
+CONTAINER ID   NAME                                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+3ab4dac0528a   plano-de-testes-medagenda-web-1     0.00%     15.82MiB / 7.717GiB   0.20%     1.99kB / 126B     9.99MB / 4.1kB   17
+5c7f0ec28b5f   plano-de-testes-medagenda-api-1     109.88%   275.9MiB / 7.717GiB   3.49%     1.14GB / 1.37GB   111MB / 20.5kB   22
+8784b2920b2e   plano-de-testes-medagenda-mongo-1   24.95%    319.3MiB / 7.717GiB   4.04%     427MB / 824MB     343MB / 23.2MB   137
