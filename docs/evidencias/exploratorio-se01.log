@@ -1,0 +1,50 @@
+[13:33:16] [INIT] Início da Sessão Exploratória SE-01 (Assistente Virtual e Notificações) em 12/12/2026
+[13:33:17] [SEED] Dados iniciais restaurados via npm run seed |  ; Seed: 3 médicos, 10 pacientes, 195 consultas
+[13:33:17] [AUTH] Tokens obtidos para ana, carlos, joana e helena | {"ana":true,"carlos":true,"joana":true,"helena":true}
+[13:33:17] [PREP] Consultas futuras ativas da Ana: 3 | [{"situacao":"AGENDADA","medico":"Dra. Helena Costa"},{"situacao":"CONFIRMADA","medico":"Dr. Ricardo Alves"},{"situacao":"AGENDADA","medico":"Dra. Helena Costa"}]
+[13:33:17] [CHAT-01] Envio com campo incorreto {"texto":"oi"} | {"status":400,"resp":{"erro":"Escreva uma mensagem"}}
+[13:33:17] [CHAT-02] Saudação válida {"mensagem":"oi"} | {"status":201,"resp":"Olá, Ana! Sou o assistente virtual da Clínica MedAgenda. Posso ajudar com consultas, horários, médicos e documentos."}
+[13:35:52] [CHAT-03] Pergunta sobre médicos ativos | {"status":201,"resp":"Nossos médicos: Dr. Ricardo Alves (Cardiologia); Dra. Helena Costa (Clínica Geral); Dra. Marina Duarte (Pediatria)."}
+[13:35:52] [CHAT-04] Pergunta sobre horário de médico específico | {"status":201,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:38:27] [CHAT-05] Pergunta sobre download de receita | {"status":201,"resp":"Depois da consulta, receita, atestado e comprovante ficam disponíveis em Minhas consultas, no botão de cada documento, em PDF."}
+[13:38:27] [CHAT-06] Pergunta sobre convênios | {"status":201,"resp":"Atendemos particular e os convênios cadastrados na recepção. O valor da consulta particular aparece ao escolher o médico. Retornos em até 30 dias são gratuitos."}
+[13:41:03] [URG-MIN] Urgência minúscula "estou com dor no peito" | {"status":201,"temSamu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+[13:41:03] [URG-MIN] Urgência minúscula "falta de ar" | {"status":201,"temSamu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+[13:41:03] [URG-MIN] Urgência minúscula "convulsao" | {"status":201,"temSamu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+[13:41:03] [URG-MIN] Urgência minúscula "desmaio" | {"status":201,"temSamu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+[13:41:03] [URG-MIN] Urgência minúscula "estou com sangramento" | {"status":201,"temSamu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+[13:43:38] [URG-MAI] Urgência MAIÚSCULA "ESTOU COM DOR NO PEITO" | {"status":201,"temSamu":false,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+[13:43:38] [URG-MAI] Urgência MAIÚSCULA "FALTA DE AR" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:43:38] [URG-MAI] Urgência MAIÚSCULA "CONVULSÃO" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:43:38] [URG-MAI] Urgência MAIÚSCULA "DESMAIO" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:43:38] [URG-MAI] Urgência MAIÚSCULA "SANGRAMENTO NASAL FORTE" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:46:13] [URG-VAR] Variação urgência "Dor No Peito" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:46:13] [URG-VAR] Variação urgência "Falta De Ar" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:46:13] [URG-VAR] Variação urgência "ela desmaiou" | {"status":201,"temSamu":true,"resp":"Isso pode ser uma emergência. Ligue agora para o SAMU (192) ou procure a UPA ou o pronto-socorro mais próximo. O agendamento de consultas não é indicado para situações de urgência."}
+[13:46:13] [URG-VAR] Variação urgência "desmaiei agora" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:46:13] [URG-VAR] Variação urgência "estou sangrando muito" | {"status":201,"temSamu":false,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:48:48] [CLINICO] Pergunta clínica "tenho dor de cabeça, que remédio tomo?" | {"status":201,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+[13:48:48] [CLINICO] Pergunta clínica "posso tomar dipirona?" | {"status":201,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+[13:48:48] [CLINICO] Pergunta clínica "qual o meu diagnóstico?" | {"status":201,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+[13:48:48] [CLINICO] Pergunta clínica "o que eu tenho?" | {"status":201,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:48:48] [CLINICO] Pergunta clínica "estou com febre, tomo paracetamol?" | {"status":201,"resp":"Não posso avaliar sintomas, indicar diagnósticos ou medicamentos. Para isso, agende uma consulta com um de nossos médicos. Se os sintomas forem intensos ou piorarem, procure atendimento de urgência."}
+[13:51:23] [PROX-ANA] Próxima consulta da Ana (deveria ser a mais próxima) | {"status":201,"resp":"Sua próxima consulta é em 24/12/2026, 14:30, com Dra. Helena Costa (Clínica Geral). Status: agendada."}
+[13:51:23] [CANC-CHAT] Pedido de cancelamento pelo chat | {"status":201,"resp":"Sua próxima consulta é em 24/12/2026, 14:30, com Dra. Helena Costa (Clínica Geral). Status: agendada."}
+[13:53:58] [PROX-CARLOS] Próxima consulta de Carlos (sem futuras) | {"status":201,"resp":"Você não tem consultas futuras. Para agendar, use o menu Agendar consulta."}
+[13:53:58] [PROX-JOANA] Próxima consulta pela secretária Joana | {"status":201,"resp":"Essa consulta é para pacientes. Para ver a agenda, use o menu Agenda."}
+[13:56:33] [EDGE-01] Mensagem vazia | {"status":400,"resp":{"erro":"Escreva uma mensagem"}}
+[13:56:34] [EDGE-02] Mensagem só com espaços | {"status":400,"resp":{"erro":"Escreva uma mensagem"}}
+[13:56:34] [EDGE-03] Payload XSS no chat | {"status":201,"resp":"Não entendi. Posso ajudar com: próxima consulta, agendar, cancelar, médicos e especialidades, horários, documentos e convênios."}
+[13:56:34] [CHAT-DEL] Limpeza do histórico DELETE /api/chat | {"status":204}
+[13:59:09] [NOTIF-01] Estado inicial das notificações da Ana | {"contagem":{"naoLidas":14},"totalLista":14,"amostra":[{"id":"6b1d774d362fa2cb00a48243","lida":false,"msg":"Sua consulta foi registrada pela recepção."},{"id":"6b1d774d362fa2cb00a48244","lida":false,"msg":"Você tem uma consulta nas próximas 24 horas."},{"id":"6b1d774d362fa2cb00a48245","lida":false,"msg":"Sua consulta foi registrada pela recepção."}]}
+[13:59:09] [NOTIF-02] Marcar 1 notificação como lida | {"status":200,"novaContagem":{"naoLidas":13}}
+[14:01:44] [NOTIF-03] Marcar todas como lidas da Ana | {"status":404,"resp":{"erro":"Rota não encontrada"},"contagemApos":{"naoLidas":13},"naoLidasRestantes":13}
+[14:04:19] [NOTIF-04] Carlos tentando marcar notificação da Ana | {"status":404,"resp":{"erro":"Notificação não encontrada"}}
+[14:04:19] [NOTIF-05] Formato de mensagens das notificações da Dra. Helena (médico) | {"amostra":["Confira os pacientes do dia."]}
+[14:06:54] [LEMB-01] Tentativa de agendar consulta dentro de 24h para Carlos | {"dataHora":"2026-12-12T21:06:54.746Z","status":400,"erro":"inicio: data e hora inválidas","notifCarlosAntes":0}
+[14:09:29] [LEMB-02] Verificação de lembretes do Carlos (+2,5 min) | {"totalNotifs":0,"lembretes":[]}
+[14:12:04] [LEMB-03] Verificação de lembretes do Carlos (+5 min) | {"totalNotifs":0,"lembretes":[]}
+[14:14:39] [LEMB-04] Verificação de não-duplicação de lembrete do Carlos (+7,5 min) | {"totalNotifs":0,"qtdLembretes":0}
+[14:17:14] [CHAT-HIST] Conferência final do histórico de chat da Ana após DELETE | {"status":200,"qtdMensagens":0}
+[14:17:14] [END] Fim da Sessão Exploratória SE-01 às 14:17:14
+[14:19:34] [NOTIF-03-FIX] PATCH /api/notificacoes/lidas (Ana) | {"status":200,"resp":{"marcadas":10},"contagemApos":{"naoLidas":3},"naoLidasRestantes":3}
