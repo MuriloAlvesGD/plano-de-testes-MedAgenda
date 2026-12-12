@@ -8,3 +8,6 @@ reports/
 
 # material do professor (fica so local)
 entrega-2/
+
+# log interno do jmeter
+jmeter/jmeter.log
